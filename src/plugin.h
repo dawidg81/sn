@@ -25,7 +25,7 @@ void lua_player_join(const char *username){
     pthread_mutex_unlock(&lua_lock);
 }
 
-int lua_say(lua_State *L){
+int lua_shout(lua_State *L){
     const char *message = luaL_checkstring(L, 1);
     broadcast_message("%s", message);
     return 0;
@@ -40,7 +40,7 @@ void lua_init(void){
     }
 
     luaL_openlibs(lua);
-    lua_register(lua, "say", lua_say);
+    lua_register(lua, "shout", lua_shout);
 
     if (luaL_dofile(lua, "plugins.lua") != LUA_OK) {
         fprintf(stderr, "ERROR: Lua error: %s\n", lua_tostring(lua, -1));

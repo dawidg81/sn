@@ -16,8 +16,8 @@ software.
 	          DONE   '/ban [player] <reason>'.
 	          DONE   Requires implementation of parsing ops.txt and banned.txt
 
-    Read config
-      Read server name
+    DONE Read config
+      DONE Read server name
 
     Building commands
 	  (CHECK: building commands as a convenience for building

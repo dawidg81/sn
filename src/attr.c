@@ -6,7 +6,7 @@
 #include "attr.h"
 
 char server_salt[33] = {0};
-const char* hb_software = "sn 0.1.13";
+const char* hb_software = "sn 0.2.0";
 
 char server_name[64] = "A Minecraft Server";
 char server_motd[64] = "";

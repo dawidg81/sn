@@ -9,20 +9,19 @@
 
 #include "level.h"
 #include "player.h"
+#include "game_state.h"
+
 #include "server.h"
 #include "socket.h"
 #include "attr.h"
 #include "crypt.h"
 #include "cmds.h"
+
 #include "relay.h"
 #include "plugin.h"
 
-Player players[128];
-/*
-The players table element should be -1 if it's empty.
-*/
-
-pthread_mutex_t players_lock = PTHREAD_MUTEX_INITIALIZER;
+/*Player players[128];
+pthread_mutex_t players_lock = PTHREAD_MUTEX_INITIALIZER;*/
 
 #define LIVE(p) ((p).username != NULL && (p).spawned)
 

@@ -6,20 +6,18 @@
 #include <stdlib.h>
 #include <string.h>
 #include <zlib.h>
-
-#define NBT_IMPLEMENTATION
-#include "nbt.h"
+#include <sys/socket.h>
 
 #include "network_utils.h"
 
-pthread_mutex_t level_lock = PTHREAD_MUTEX_INITIALIZER;
+extern pthread_mutex_t level_lock;
 
 struct Level {
     short sizeX, sizeY, sizeZ;
     uint8_t* blocks;
 };
 
-struct Level level;
+extern Level level;
 
 void sendLevel(int socket, struct Level* level) {
     int x = level->sizeX, y = level->sizeY, z = level->sizeZ;

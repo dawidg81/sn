@@ -9,6 +9,7 @@
 #include <unistd.h>
 
 #include "player.h"
+#include "game_state.h"
 #include "attr.h"
 
 #define HEARTBEAT_URL "https://www.classicube.net/server/heartbeat/"

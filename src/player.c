@@ -1,6 +1,7 @@
 #include <errno.h>
 #include <string.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "player.h"
 #include "level.h"

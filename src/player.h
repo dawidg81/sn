@@ -1,6 +1,8 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include <stdint.h>
+
 typedef struct {
     char* username;
     char* verification_key;

@@ -1,6 +1,8 @@
 #ifndef SERVER_H
 #define SERVER_H
 
+#include <stdint.h>
+
 void send_server_identification(int socket, char name[], char motd[], uint8_t op);
 void send_disconnect(int socket, char message[]);
 void send_block(int socket, short x, short y, short z, uint8_t block_id);

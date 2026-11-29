@@ -1,5 +1,8 @@
 #pragma once
 
+#include <stdint.h>
+#include <string.h>
+
 static inline void write_u16_be(
 		uint8_t *buf,
 		size_t offset,

@@ -8,6 +8,8 @@
 
 #include "plugin.h"
 #include "relay.h"
+#include "server.h"
+#include "player.h"
 
 static lua_State *lua = NULL;
 pthread_mutex_t lua_lock = PTHREAD_MUTEX_INITIALIZER;
@@ -38,8 +40,9 @@ int lua_shout(lua_State *L){
 }
 
 int lua_say(lua_State *L){
+	// reciptient
     const char *message = luaL_checkstring(L, 1);
-    broadcast_message("%s", message);
+    send_message("%s", message);
     return 0;
 }
 

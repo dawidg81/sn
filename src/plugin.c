@@ -40,9 +40,9 @@ int lua_shout(lua_State *L){
 }
 
 int lua_say(lua_State *L){
-	// reciptient
-    const char *message = luaL_checkstring(L, 1);
-    send_message("%s", message);
+    const Player* recipient = luaL_checkstring(L, 1);;
+    const char *message = luaL_checkstring(L, 2);
+    send_message(recipient->sock, message);
     return 0;
 }
 

@@ -10,57 +10,60 @@
 #include "relay.h"
 #include "server.h"
 #include "player.h"
+#include "game_state.h"
 
 static lua_State *lua = NULL;
 pthread_mutex_t lua_lock = PTHREAD_MUTEX_INITIALIZER;
 
 void lua_player_join(const char *username){
-    pthread_mutex_lock(&lua_lock);
+  pthread_mutex_lock(&lua_lock);
 
-    lua_getglobal(lua, "on_player_join");
+  lua_getglobal(lua, "on_player_join");
 
-    if (lua_isfunction(lua, -1)) {
-        lua_pushstring(lua, username);
+  if (lua_isfunction(lua, -1)) {
+    lua_pushstring(lua, username);
 
-        if (lua_pcall(lua, 1, 0, 0) != LUA_OK) {
-            fprintf(stderr, "Lua error: %s\n", lua_tostring(lua, -1));
-            lua_pop(lua, 1);
-        }
-    } else {
-        lua_pop(lua, 1);
+    if (lua_pcall(lua, 1, 0, 0) != LUA_OK) {
+      fprintf(stderr, "Lua error: %s\n", lua_tostring(lua, -1));
+      lua_pop(lua, 1);
     }
+  } else {
+    lua_pop(lua, 1);
+  }
 
-    pthread_mutex_unlock(&lua_lock);
+  pthread_mutex_unlock(&lua_lock);
 }
 
 int lua_shout(lua_State *L){
-    const char *message = luaL_checkstring(L, 1);
-    broadcast_message("%s", message);
-    return 0;
+  const char *message = luaL_checkstring(L, 1);
+  broadcast_message("%s", message);
+  return 0;
 }
 
 int lua_say(lua_State *L){
-    const char* recipient_name = luaL_checkstring(L, 1);
-    const char* message = luaL_checkstring(L, 2);
-    // TODO: find recipient name in player table
-    send_message(/*recipient->sock*/, message);
-    return 0;
+  const char* recipient_name = luaL_checkstring(L, 1);
+  const char* message = luaL_checkstring(L, 2);
+  // TODO: find recipient name in player table
+  for (int i=0;i<sizeof(players);i++) {
+  }
+  send_message(/*recipient->sock*/, message);
+  return 0;
 }
 
 void lua_init(void){
-    lua = luaL_newstate();
+  lua = luaL_newstate();
 
-    if (!lua) {
-        fprintf(stderr, "ERROR: Failed to initialize Lua!\n");
-        exit(EXIT_FAILURE);
-    }
+  if (!lua) {
+    fprintf(stderr, "ERROR: Failed to initialize Lua!\n");
+    exit(EXIT_FAILURE);
+  }
 
-    luaL_openlibs(lua);
-    lua_register(lua, "shout", lua_shout);
-    lua_register(lua, "say", lua_shout);
+  luaL_openlibs(lua);
+  lua_register(lua, "shout", lua_shout);
+  lua_register(lua, "say", lua_shout);
 
-    if (luaL_dofile(lua, "plugins.lua") != LUA_OK) {
-        fprintf(stderr, "ERROR: Lua error: %s\n", lua_tostring(lua, -1));
-        lua_pop(lua, 1);
-    }
+  if (luaL_dofile(lua, "plugins.lua") != LUA_OK) {
+    fprintf(stderr, "ERROR: Lua error: %s\n", lua_tostring(lua, -1));
+    lua_pop(lua, 1);
+  }
 }

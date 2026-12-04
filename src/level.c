@@ -187,9 +187,9 @@ int save_level()
 				nbt_set_tag_name(cw_mapgen_name, "MapGeneratorName", 16);
 				nbt_tag_compound_append(cw_mapgen, cw_mapgen_name);
 
-      nbt_tag_t* time_created; // TODO
-      nbt_tag_t* last_accessed; // TODO
-      nbt_tag_t* last_modified; // TODO
+      //nbt_tag_t* time_created; // TODO
+      //nbt_tag_t* last_accessed; // TODO
+      //nbt_tag_t* last_modified; // TODO
 
 			nbt_tag_t* cw_spawn = nbt_new_tag_compound();
 			nbt_set_tag_name(cw_spawn, "Spawn", 5);

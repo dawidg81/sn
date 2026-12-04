@@ -5,6 +5,7 @@
 #include "game_state.h"
 #include "relay.h"
 #include "socket.h"
+#include "server.h"
 
 void broadcast_message(const char* fmt, ...) {
     char msg[65];

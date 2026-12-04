@@ -8,9 +8,9 @@
 
 #include "plugin.h"
 #include "relay.h"
-#include "server.h"
 #include "player.h"
 #include "game_state.h"
+#include "server.h"
 
 static lua_State *lua = NULL;
 pthread_mutex_t lua_lock = PTHREAD_MUTEX_INITIALIZER;
@@ -46,7 +46,7 @@ int lua_say(lua_State *L){
   // TODO: find recipient name in player table
   for (int i=0;i<sizeof(players);i++) {
     if(strcmp(recipient_name, players[i].username)==0) {
-      send_message(players[i].sock, &message);
+      send_message(players[i].sock, message);
     }
   }
   return 0;

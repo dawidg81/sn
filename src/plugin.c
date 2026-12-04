@@ -46,7 +46,7 @@ int lua_say(lua_State *L){
   // TODO: find recipient name in player table
   for (int i=0;i<sizeof(players);i++) {
     if(strcmp(recipient_name, players[i]->username)==0) {
-      send_message(players[i]->sock, message);
+      send_message(players[i].sock, message);
     }
   }
   send_message(/*recipient->sock*/, message);

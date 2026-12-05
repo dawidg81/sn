@@ -223,6 +223,7 @@ int save_level()
 			nbt_set_tag_name(cw_metadata, "Metadata", 8);
 			nbt_tag_compound_append(cw_metadata, cw_start);
 
+    //put data
     pthread_mutex_unlock(&level_lock);
 
     fclose(file_ptr);

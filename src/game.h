@@ -184,6 +184,7 @@ void* handle_player(void* arg) {
 	lua_player_join(me->username);
 
         while (true) {
+            // TODO: Send ping packet every second to player?
             unsigned char buf[1] = {0};
             ssize_t bufsize = read(new_socket, buf, sizeof(buf));
             if (bufsize <= 0) {

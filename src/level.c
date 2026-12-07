@@ -224,6 +224,7 @@ int save_level()
 			nbt_tag_compound_append(cw_metadata, cw_start);
 
     //put data
+    while(fwrite)
     pthread_mutex_unlock(&level_lock);
 
     fclose(file_ptr);

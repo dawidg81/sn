@@ -223,6 +223,7 @@ int save_level()
 			nbt_set_tag_name(cw_metadata, "Metadata", 8);
 			nbt_tag_compound_append(cw_metadata, cw_start);
 
+    nbt_writer_t
     //put data
     if(fwrite(/* write nbt */) == 0){
         printf("ERROR: Failed to write world data to file\n");

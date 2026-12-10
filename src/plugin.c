@@ -69,7 +69,7 @@ void lua_init(void){
 
   luaL_openlibs(lua);
   lua_register(lua, "shout", lua_shout);
-  lua_register(lua, "say", lua_shout);
+  lua_register(lua, "say", lua_say);
 
   if (luaL_dofile(lua, "plugins.lua") != LUA_OK) {
     fprintf(stderr, "ERROR: Lua error: %s\n", lua_tostring(lua, -1));

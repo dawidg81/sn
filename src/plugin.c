@@ -51,7 +51,7 @@ int lua_shout(lua_State *L){
 int lua_say(lua_State *L){
   const char* recipient_name = luaL_checkstring(L, 1);
   const char* message = luaL_checkstring(L, 2);
-  for (int i=0;i<sizeof(players);i++) {
+  for (size_t i=0;i<sizeof(players)/sizeof(players[0]);i++) {
     if(strcmp(recipient_name, players[i].username)==0) {
       send_message(players[i].sock, message);
     }

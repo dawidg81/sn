@@ -41,7 +41,7 @@ static const chat_color chat_colors[] {
   {"RED","&c"},
   {"PINK","&d"},
   {"YELLOW","&e"},
-  {"WHITE","&f"},
+  {"WHITE","&f"}
 };
 
 static lua_State *lua = NULL;

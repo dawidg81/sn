@@ -20,6 +20,15 @@
  * &a &b &c &d &e &f
  * */
 
+typedef struct {
+  const char* name;
+  const char* code;
+} chat_color;
+
+static const chat_color chat_colors[] {
+/* TODO: COLORS HERE */
+};
+
 static lua_State *lua = NULL;
 pthread_mutex_t lua_lock = PTHREAD_MUTEX_INITIALIZER;
 

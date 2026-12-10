@@ -95,6 +95,8 @@ void lua_init(void){
   lua_register(lua, "shout", lua_shout);
   lua_register(lua, "say", lua_say);
 
+  // TODO: LOAD COLOR HERE
+
   if (luaL_dofile(lua, "plugins.lua") != LUA_OK) {
     fprintf(stderr, "ERROR: Lua error: %s\n", lua_tostring(lua, -1));
     lua_pop(lua, 1);

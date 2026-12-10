@@ -24,21 +24,21 @@ typedef struct {
 
 static const chat_color chat_colors[] {
   {"BLACK","&0"},
-  {"DARKBLUE","&1"},
-  {"DARKGREEN","&2"},
-  {"DARKTEAL","&3"},
-  {"DARKRED","&4"},
-  {"PURPLE","&5"},
-  {"GOLD","&6"},
-  {"GRAY","&7"},
-  {"DARKGRAY","&8"},
-  {"BLUE","&9"},
-  {"BRIGHTGREEN","&a"},
-  {"TEAL","&b"},
-  {"RED","&c"},
-  {"PINK","&d"},
-  {"YELLOW","&e"},
-  {"WHITE","&f"}
+    {"DARKBLUE","&1"},
+    {"DARKGREEN","&2"},
+    {"DARKTEAL","&3"},
+    {"DARKRED","&4"},
+    {"PURPLE","&5"},
+    {"GOLD","&6"},
+    {"GRAY","&7"},
+    {"DARKGRAY","&8"},
+    {"BLUE","&9"},
+    {"BRIGHTGREEN","&a"},
+    {"TEAL","&b"},
+    {"RED","&c"},
+    {"PINK","&d"},
+    {"YELLOW","&e"},
+    {"WHITE","&f"}
 };
 
 static lua_State *lua = NULL;
@@ -92,7 +92,14 @@ void lua_init(void){
   lua_register(lua, "shout", lua_shout);
   lua_register(lua, "say", lua_say);
 
-  // TODO: LOAD COLOR HERE
+  size_t color_count = sizeof(chat_colors) / sizeof(chat_colors[0]);
+
+  lua_newtable(L);
+  for (size_t i = 0; i < color_count; i++) {
+    lua_pushstring(L, chat_colors[i].code);
+    lua_setfield(L, -2, chat_colors[i].name);
+  }
+  lua_setglobal(L, "colors");
 
   if (luaL_dofile(lua, "plugins.lua") != LUA_OK) {
     fprintf(stderr, "ERROR: Lua error: %s\n", lua_tostring(lua, -1));

@@ -26,7 +26,22 @@ typedef struct {
 } chat_color;
 
 static const chat_color chat_colors[] {
-/* TODO: COLORS HERE */
+  {"BLACK","&0"},
+  {"DARKBLUE","&1"},
+  {"DARKGREEN","&2"},
+  {"DARKTEAL","&3"},
+  {"DARKRED","&4"},
+  {"PURPLE","&5"},
+  {"GOLD","&6"},
+  {"GRAY","&7"},
+  {"DARKGRAY","&8"},
+  {"BLUE","&9"},
+  {"BRIGHTGREEN","&a"},
+  {"TEAL","&b"},
+  {"RED","&c"},
+  {"PINK","&d"},
+  {"YELLOW","&e"},
+  {"WHITE","&f"},
 };
 
 static lua_State *lua = NULL;

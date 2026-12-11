@@ -225,10 +225,27 @@ int save_level()
 
     nbt_writer_t writer;
     nbt_write(writer, cw_start);
-    nbt_write(writer, cw_start);
-    nbt_write(writer, cw_start);
-    nbt_write(writer, cw_start);
+    nbt_write(writer, cw_fversion);
+    nbt_write(writer, cw_name);
+    nbt_write(writer, cw_uuid);
+    nbt_write(writer, cw_sizeX);
+    nbt_write(writer, cw_sizeY);
+    nbt_write(writer, cw_sizeZ);
+    nbt_write(writer, cw_origin);
+    nbt_write(writer, cw_origin_service);
+    nbt_write(writer, cw_origin_author);
+    nbt_write(writer, cw_mapgen);
+    nbt_write(writer, cw_mapgen_software);
+    nbt_write(writer, cw_mapgen_name);
     // ...
+    nbt_write(writer, cw_spawn);
+    nbt_write(writer, cw_spawn_X);
+    nbt_write(writer, cw_spawn_Y);
+    nbt_write(writer, cw_spawn_Z);
+    nbt_write(writer, cw_spawn_H);
+    nbt_write(writer, cw_spawn_P);
+    nbt_write(writer, cw_blocks);
+    nbt_write(writer, cw_metadata);
     
     if(fwrite(/* write nbt */) == 0){
         printf("ERROR: Failed to write world data to file\n");

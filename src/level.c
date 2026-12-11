@@ -224,7 +224,12 @@ int save_level()
 			nbt_tag_compound_append(cw_metadata, cw_start);
 
     nbt_writer_t writer;
-    //put data
+    nbt_write(writer, cw_start);
+    nbt_write(writer, cw_start);
+    nbt_write(writer, cw_start);
+    nbt_write(writer, cw_start);
+    // ...
+    
     if(fwrite(/* write nbt */) == 0){
         printf("ERROR: Failed to write world data to file\n");
         pthread_mutex_unlock(&level_lock);

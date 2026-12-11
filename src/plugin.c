@@ -12,11 +12,6 @@
 #include "game_state.h"
 #include "server.h"
 
-/* TODO:
- * Relay chat color codes as macro-enum-like
- * variables to Lua
- */
-
 typedef struct {
   const char* name;
   const char* code;

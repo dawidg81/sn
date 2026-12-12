@@ -10,6 +10,40 @@
 #include "network_utils.h"
 #include "nbt.h"
 
+int gzip_compress_buffer(const uint8_t* src, size_t src_len, uint8_t** dst, size_t* dst_len) {
+  z_stream strm = {0};
+
+  int ret = deflateInit2(&strm, Z_DEFAULT_COMPRESSION, Z_DEFLATED, 15 + 16, 8, Z_DEFAULT_STRATEGY);
+  if (ret != Z_OK) {
+    return ret;
+  }
+
+  size_t bound = deflateBound(&strm, (uLong)src_len) + 18;
+  uint8_t* out_buf = (uint8_t*)malloc(bound);
+  if (!out_buf) {
+    deflateEnd(&strm);
+    return Z_MEM_ERROR;
+  }
+
+  strm.next_in = (Bytef*)src;
+  strm.avail_in = (uInt)src_len;
+  strm.next_out = out_buf;
+  strm.avail_out = (uInt)bound;
+
+  ret = deflate(&strm, Z_FINISH);
+  if (ret != Z_STREAM_END) {
+    free(out_buf);
+    deflateEnd(&strm);
+    return (ret == Z_OK) ? Z_BUF_ERROR : ret;
+  }
+
+  *dst = out_buf;
+  *dst_len = strm.total_out;
+
+  deflateEnd(&strm);
+  return Z_OK;
+}
+
 pthread_mutex_t level_lock = PTHREAD_MUTEX_INITIALIZER;
 struct Level level;
 
@@ -215,6 +249,8 @@ int save_level()
   nbt_set_tag_name(cw_spawn_P, "P", 1);
   nbt_tag_compound_append(cw_spawn, cw_spawn_P);
 
+  
+  
   nbt_tag_t* cw_blocks = nbt_new_tag_byte_array((int8_t*)level.blocks, sizeof(level.blocks)); // TODO: GZIP
   nbt_set_tag_name(cw_blocks, "BlockArray", 10);
   nbt_tag_compound_append(cw_blocks, cw_start);

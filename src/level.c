@@ -249,7 +249,12 @@ int save_level()
   nbt_set_tag_name(cw_spawn_P, "P", 1);
   nbt_tag_compound_append(cw_spawn, cw_spawn_P);
 
-  
+  uint8_t* compressed_blocks = NULL;
+  size_t compressed_size = 0;
+
+  if (gzip_compress_buffer((const uint8_t*)level.blocks, sizeof(level.blocks), &compressed_blocks, &compressed_size) == Z_OK) {
+    // move tag
+  }
   
   nbt_tag_t* cw_blocks = nbt_new_tag_byte_array((int8_t*)level.blocks, sizeof(level.blocks)); // TODO: GZIP
   nbt_set_tag_name(cw_blocks, "BlockArray", 10);

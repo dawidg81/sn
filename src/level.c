@@ -315,7 +315,7 @@ int load_level() {
   */
 
   FILE* file;
-  file = fopen("level.bin", "r");
+  file = fopen("level.cw", "r");
   if (file == NULL) {
     printf("ERROR: Unable to open the file for world load\n");
     return -1;

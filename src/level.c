@@ -294,7 +294,7 @@ int save_level() {
   nbt_write(writer, cw_blocks);
   nbt_write(writer, cw_metadata);
 
-  if (fwrite(/* write nbt */) == 0) {
+  if (fwrite(nbt_write()) == 0) {
     printf("ERROR: Failed to write world data to file\n");
     pthread_mutex_unlock(&level_lock);
     fclose(file_ptr);

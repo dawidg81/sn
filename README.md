@@ -1,20 +1,20 @@
-  sn
+#  sn
 
 Minecraft Classic and ClassiCube server
 software.
 
- = TODO List
+## TODO List
 
-    DONE Better command handling
-    DONE   Checking if the first character of player message
-	DONE   is '/' and passing the rest to a separate command
-	DONE   parser rather than using if statements for full
-	DONE   message content checking for potential command.
+* DONE Better command handling
+  * DONE   Checking if the first character of player message
+  * DONE   is '/' and passing the rest to a separate command
+  * DONE   parser rather than using if statements for full
+  * DONE   message content checking for potential command.
 
-    DONE Moderation commands
-	          DONE   A set of useful commands such as '/kick [player] <reason>',
-	          DONE   '/ban [player] <reason>'.
-	          DONE   Requires implementation of parsing ops.txt and banned.txt
+* DONE Moderation commands
+  * DONE   A set of useful commands such as '/kick [player] <reason>',
+  * DONE   '/ban [player] <reason>'.
+  * DONE   Requires implementation of parsing ops.txt and banned.txt
 
     DONE Read config
       DONE Read server name
@@ -50,5 +50,6 @@ software.
     Ping counter for CPE-capable clients
 
 -----------------------------------------------------------
+
 ZONK! Earlier versions than v0.1.7 have been not tagged
       in the repository.

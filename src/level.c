@@ -156,15 +156,6 @@ void level_init(void) {
 }
 
 int save_level() {
-  FILE* file_ptr;
-  file_ptr = fopen("level.lvl", "wb");
-  if (file_ptr == NULL) {
-    printf("ERROR: Unable to open the file for world save\n");
-    return 1;
-  }
-
-  pthread_mutex_lock(&level_lock);
-
   /* NBT might be an overkill for
    map data saving format.
 
@@ -300,8 +291,21 @@ int save_level() {
   /* nbt_write(writer, cw_blocks); */
   /* nbt_write(writer, cw_metadata); */
 
+  FILE* file_ptr;
+  file_ptr = fopen("level.lvl", "wb");
+  if (file_ptr == NULL) {
+    printf("ERROR: Unable to open the file for world save\n");
+    return 1;
+  }
+
+  pthread_mutex_lock(&level_lock);
+  
   // TODO: GZIP
+  char gzipped_blocks[8196] = { 0 }; // ???
   int length = level.sizeX * level.sizeY * level.sizeZ;
+  int gzipped_length;
+
+  gzip_compress_buffer(level.blocks, length, gzipped_blocks, sizeof(gzipped_blocks));
   
   if (fwrite(level.blocks, sizeof(level.blocks[0]), (size_t)length, file_ptr) == 0) {
     printf("ERROR: Failed to write world data to file\n");

@@ -181,7 +181,6 @@ int save_level() {
   /* nbt_set_tag_name(cw_name, "Name", 4); */
   /* nbt_tag_compound_append(cw_start, cw_name); */
 
-  /* /\* TODO: Generate special UUID *\/ */
   /* nbt_tag_t* cw_uuid = nbt_new_tag_byte_array(0x00, 16); */
   /* nbt_set_tag_name(cw_uuid, "UUID", 4); */
   /* nbt_tag_compound_append(cw_start, cw_uuid); */
@@ -222,9 +221,9 @@ int save_level() {
   /* nbt_set_tag_name(cw_mapgen_name, "MapGeneratorName", 16); */
   /* nbt_tag_compound_append(cw_mapgen, cw_mapgen_name); */
 
-  /* // nbt_tag_t* time_created; // TODO */
-  /* // nbt_tag_t* last_accessed; // TODO */
-  /* // nbt_tag_t* last_modified; // TODO */
+  /* // nbt_tag_t* time_created; */
+  /* // nbt_tag_t* last_accessed; */
+  /* // nbt_tag_t* last_modified; */
 
   /* nbt_tag_t* cw_spawn = nbt_new_tag_compound(); */
   /* nbt_set_tag_name(cw_spawn, "Spawn", 5); */
@@ -264,7 +263,6 @@ int save_level() {
   /* nbt_set_tag_name(cw_metadata, "Metadata", 8); */
   /* nbt_tag_compound_append(cw_metadata, cw_start); */
 
-  /* // TODO: ??? */
   /* char buffer[4096]; */
   /* nbt_writer_t writer = {fwrite()(&file_ptr, buffer, sizeof(buffer)),  // ??? */
   /* 			 fwrite()}; */

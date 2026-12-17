@@ -299,8 +299,8 @@ int save_level() {
   pthread_mutex_lock(&level_lock);
   
   // TODO: GZIP
-  char gzipped_blocks[8196] = { 0 }; // ???
   int length = level.sizeX * level.sizeY * level.sizeZ;
+  char gzipped_blocks[length] = { 0 }; // ???
   int gzipped_length;
 
   gzip_compress_buffer(level.blocks, length, gzipped_blocks, sizeof(gzipped_blocks));

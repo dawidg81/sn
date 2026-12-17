@@ -16,19 +16,19 @@ software.
   * DONE   '/ban [player] <reason>'.
   * DONE   Requires implementation of parsing ops.txt and banned.txt
 
-    DONE Read config
-      DONE Read server name
+  * DONE Read config
+    * DONE Read server name
 
-    Building commands
+  * Building commands
 	  (CHECK: building commands as a convenience for building
 	  does not fit project concept
 	  Project concept is to be close to the original Java
 	  vanilla server software)
 	  A set of convenience commands such as '/fill'
 
-    DONE Third party service's API-level authentication
-	DONE   Check verification key sent by player if it's equal to
-	DONE   server salt + username, if not, disconnect the player
+  * DONE Third party service's API-level authentication
+    * DONE   Check verification key sent by player if it's equal to
+    * DONE   server salt + username, if not, disconnect the player
 
     Physics (tree/grass growing)
 	  Every countdown on the server will rely on

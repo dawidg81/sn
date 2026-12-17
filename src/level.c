@@ -300,7 +300,9 @@ int save_level() {
   /* nbt_write(writer, cw_blocks); */
   /* nbt_write(writer, cw_metadata); */
 
-  if (fwrite(/* gzipped data */) == 0) {
+  int length = level.sizeX * level.sizeY * level.sizeZ;
+    
+  if (fwrite(level.blocks, (size_t)length) == 0) {
     printf("ERROR: Failed to write world data to file\n");
     pthread_mutex_unlock(&level_lock);
     fclose(file_ptr);

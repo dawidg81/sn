@@ -157,7 +157,7 @@ void level_init(void) {
 
 int save_level() {
   FILE* file_ptr;
-  file_ptr = fopen("level.cw", "wb");
+  file_ptr = fopen("level.lvl", "wb");
   if (file_ptr == NULL) {
     printf("ERROR: Unable to open the file for world save\n");
     return 1;
@@ -321,7 +321,7 @@ int load_level() {
   */
 
   FILE* file;
-  file = fopen("level.cw", "r");
+  file = fopen("level.lvl", "r");
   if (file == NULL) {
     printf("ERROR: Unable to open the file for world load\n");
     return -1;

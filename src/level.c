@@ -304,6 +304,9 @@ int save_level() {
   int gzipped_length;
 
   gzip_compress_buffer(level.blocks, length, gzipped_blocks, sizeof(gzipped_blocks));
+
+  /* TODO: Special header at the beginning of the file.
+     For now only three 16-bit numbers for X, Y, Z size of the map. */
   
   if (fwrite(level.blocks, sizeof(level.blocks[0]), (size_t)length, file_ptr) == 0) {
     printf("ERROR: Failed to write world data to file\n");

@@ -163,7 +163,7 @@ int save_level() {
   GZIPpping the data the same way
   it has been done with sending
   level data packet ^^^ */
-  
+
   /*if(fwrite(level.blocks, (size_t)level.sizeX * level.sizeY * level.sizeZ, 1, file_ptr) == 0){
     printf("ERROR: Failed to write world data to file\n");
     pthread_mutex_unlock(&level_lock);
@@ -297,7 +297,7 @@ int save_level() {
   }
 
   pthread_mutex_lock(&level_lock);
-  
+
   // TODO: GZIP
   int length = level.sizeX * level.sizeY * level.sizeZ;
   char raw_buffer[6+length] = { 0 };

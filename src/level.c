@@ -326,7 +326,7 @@ int save_level() {
   gzip raw_buffer to gzipped_buffer
   */
 
-  gzip_compress_buffer(level.blocks, length, gzipped_buffer, sizeof(gzipped_buffer));
+  gzip_compress_buffer(raw_buffer, length, gzipped_buffer, sizeof(gzipped_buffer));
 
   if (fwrite(level.blocks, sizeof(level.blocks[0]), (size_t)length, file_ptr) == 0) {
     printf("ERROR: Failed to write world data to file\n");

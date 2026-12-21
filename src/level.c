@@ -311,6 +311,7 @@ int save_level() {
   short header_y = level.sizeY;
   short header_z = level.sizeZ;
   /* Whole buffer: Header + gzipped blocks */
+  /* concat 0x 0x 0x 0x 0x 0x */
 
   /* FILE: concat. { header + level.blocks } <- whole thing gzipped
    header is contacenated { header_x + header_y + header_z }

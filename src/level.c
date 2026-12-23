@@ -166,7 +166,15 @@ int save_level() {
 
   // TODO: GZIP
   int length = level.sizeX * level.sizeY * level.sizeZ;
+
+  unsigned short header_x = level.sizeX;
+  unsigned short header_y = level.sizeY;
+  unsigned short header_z = level.sizeZ;
+
   char raw_buffer[6 + length] = {0};
+  write_u16_be((uint8_t)&raw_buffer, 0, header_x);
+  write_u16_be(&raw_buffer, 2, header_x);
+  write_u16_be(&raw_buffer, 4, header_x);
 
   size_t gzipped_length = 0;
   // change gzipped_length
@@ -174,9 +182,6 @@ int save_level() {
 
   /* TODO: Special header at the beginning of the file.
      For now only three 16-bit numbers for X, Y, Z size of the map. */
-  short header_x = level.sizeX;
-  short header_y = level.sizeY;
-  short header_z = level.sizeZ;
   /* Whole buffer: Header + gzipped blocks */
   /* concat 0x 0x 0x 0x 0x 0x */
 

@@ -164,7 +164,6 @@ int save_level() {
 
   pthread_mutex_lock(&level_lock);
 
-  // TODO: GZIP
   int length = level.sizeX * level.sizeY * level.sizeZ;
 
   unsigned short header_x = level.sizeX;
@@ -187,33 +186,14 @@ int save_level() {
     return 1;
   }
   
-  /* TODO: Special header at the beginning of the file.
-     For now only three 16-bit numbers for X, Y, Z size of the map. */
-  /* Whole buffer: Header + gzipped blocks */
-  /* concat 0x 0x 0x 0x 0x 0x */
-
-  /* FILE: concat. { header + level.blocks } <- whole thing gzipped
-     header is contacenated { header_x + header_y + header_z }
-
-     Header is 6 bytes.*/
-
-  /*
-     raw_buffer[0] = write_u16be
-     raw_buffer[2] = write_u16be
-     raw_buffer[4] = write_u16be
-     raw_buffer[6] = copy level.blocks
-
-     gzip raw_buffer to gzipped_buffer
-     */
-
-  gzip_compress_buffer(raw_buffer, length, gzipped_buffer, sizeof(gzipped_buffer));
-
-  if (fwrite(level.blocks, sizeof(level.blocks[0]), (size_t)length, file_ptr) == 0) {
+  if (fwrite(compressed, 1, compressed_length, file_ptr) == 0) {
     printf("ERROR: Failed to write world data to file\n");
     pthread_mutex_unlock(&level_lock);
     fclose(file_ptr);
+    free(compressed);
     return 1;
   }
+  free(compressed);
   pthread_mutex_unlock(&level_lock);
 
   fclose(file_ptr);

@@ -179,6 +179,13 @@ int save_level() {
 
   uint8_t* compressed = NULL;
   size_t compressed_length = 0;
+
+  int result = gzip_compress_buffer((uint8_t*)raw_buffer,6+length,&compressed,&compressed_length);
+
+  if (result != Z_OK) {
+    free(raw_bufer);
+    return 1;
+  }
   
   /* TODO: Special header at the beginning of the file.
      For now only three 16-bit numbers for X, Y, Z size of the map. */

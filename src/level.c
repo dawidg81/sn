@@ -208,6 +208,8 @@ int load_level() {
      Successful exit code is 0
      */
 
+  // TODO: Decompress
+
   FILE *file;
   file = fopen("level.lvl", "r");
   if (file == NULL) {

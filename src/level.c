@@ -173,13 +173,13 @@ int save_level() {
 
   char raw_buffer[6 + length] = {0};
   write_u16_be((uint8_t)&raw_buffer, 0, header_x);
-  write_u16_be(&raw_buffer, 2, header_x);
-  write_u16_be(&raw_buffer, 4, header_x);
+  write_u16_be((uint8_t)&raw_buffer, 2, header_x);
+  write_u16_be((uint8_t)&raw_buffer, 4, header_x);
+  memcpy(raw_buffer + 6, level.blocks, length);
 
-  size_t gzipped_length = 0;
-  // change gzipped_length
-  char gzipped_buffer[gzipped_length] = {0}; // ???
-
+  uint8_t* compressed = NULL;
+  size_t compressed_length = 0;
+  
   /* TODO: Special header at the beginning of the file.
      For now only three 16-bit numbers for X, Y, Z size of the map. */
   /* Whole buffer: Header + gzipped blocks */

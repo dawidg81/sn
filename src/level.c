@@ -157,6 +157,7 @@ void level_init(void) {
 int save_level() {
   FILE *file_ptr;
   file_ptr = fopen("level.lvl", "wb");
+  
   if (file_ptr == NULL) {
     printf("ERROR: Unable to open the file for world save\n");
     return 1;

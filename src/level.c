@@ -221,6 +221,8 @@ int load_level() {
   int length = ftell(file);
   fseek(file, 0, SEEK_SET);
 
+  char raw_buffer[length] = {0};
+
   pthread_mutex_lock(&level_lock);
   if (fread(level.blocks, (size_t)length, 1, file) == 0) {
     printf("ERROR: Failed to write world data to file\n");
